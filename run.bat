@@ -1,18 +1,14 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-
-if not exist "main.py" (
-    echo Error: main.py not found!
-    pause
-    exit
+if exist "DesktopSticker.exe" (
+    start "" "%~dp0DesktopSticker.exe"
+    exit /b 0
 )
-
-REM 使用检测到的绝对路径
-set "PYTHON_PATH=C:\ProgramData\miniconda3\pythonw.exe"
-
-if exist "%PYTHON_PATH%" (
-    start "" "%PYTHON_PATH%" "main.py"
-) else (
-    REM 如果找不到绝对路径，尝试直接调用 pythonw
-    start "" pythonw "main.py"
+if exist "target\release\DesktopSticker.exe" (
+    start "" "%~dp0target\release\DesktopSticker.exe"
+    exit /b 0
 )
+echo DesktopSticker.exe missing. Build with: cargo build --release --locked
+pause
+exit /b 1

@@ -1,3 +1,9 @@
+/target/
+/dist/
+*.exe
+*.pdb
+/config.json
+/config.json.*
+/preview-*.bmp
+__pycache__/
 *.pyc
-__pycache__
-config.json

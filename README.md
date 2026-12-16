@@ -1,107 +1,44 @@
-# DesktopSticker / 桌面贴图
+# 桌面贴图（DesktopSticker）
 
-[中文](#chinese) | [English](#english)
+把参考图、课表或照片贴在 Windows 桌面上。图像可以拖动、缩放，也可以同时打开多张。贴图不强制置顶，鼠标移开后工具栏自动隐藏。
 
----
+![桌面贴图的选图卡片](assets/welcome.png)
 
-<a name="chinese"></a>
-## 中文
+## 快速开始（Quick start）
 
-**DesktopSticker (桌面贴图)** 是一款基于 Python 编写的轻量级 Windows 桌面工具。它可以将图片“贴”在你的桌面上，就像便利贴一样。非常适合用来放置备忘录、参考图表或任何你需要经常看到的重要内容。
+[下载 Windows x64 便携版（Portable package）](https://github.com/alittleO/DesktopSticker/releases/download/v2.0.0/DesktopSticker-v2.0.0-win-x64.zip) · [发布说明（Release notes）](https://github.com/alittleO/DesktopSticker/releases/tag/v2.0.0)
 
-### 功能特点
+在 64 位 Windows 10 或 Windows 11 上，把 `DesktopSticker.exe` 放在有写入权限的固定目录，双击即可使用。程序独立运行，无需安装 Python，不注册开机自启动。
 
-*   **桌面层级显示**：图片贴在桌面层，不会置顶遮挡浏览器或其他正在使用的软件窗口（按 Win+D 显示桌面时可见）。
-*   **自由拖拽**：按住图片任意位置即可拖动，调整位置。
-*   **自由缩放**：
-    *   **鼠标滚轮**：鼠标悬停在图片上滚动滚轮即可快速放大缩小。
-    *   **右键菜单**：选择“调整大小...”可输入精确宽度。
-*   **便捷换图**：右键菜单一键更换显示的图片。
-*   **开机自启**：右键菜单中提供“开机自启”选项，勾选后软件随系统启动。
-*   **极低占用**：使用 Python 原生 Tkinter 库，内存和 CPU 占用极低。
+| 操作（Action） | 用法（How to） |
+| --- | --- |
+| 选择图片 | 单击“选择图片”或把本地图片拖到卡片。一次拖入多张时，第一张替换当前贴图，其余图片各开一个窗口。一次最多处理 32 张。 |
+| 移动与缩放 | 按住左键拖动，滚轮等比缩放。右键“调整宽度”可指定像素宽度。 |
+| 工具栏（Toolbar） | 鼠标移到图片上，右上角从左到右依次为缩小、放大、新建贴图、更多操作。较小的图片可以直接用右键菜单。 |
+| 更换或恢复大小 | 右键选择“更换图片”或“适应屏幕”。新图片默认使用适中的显示尺寸。 |
+| 关闭与恢复 | 多张贴图时，“关闭此贴图”会从配置移除这一张。“退出桌面贴图”和关闭最后一个窗口会保留当前布局。再次运行可恢复。 |
 
-### 使用说明
+支持 PNG、JPEG、BMP、GIF、TIFF 和 WebP。动图按静态画面显示。源图最多 4800 万像素，显示位图（Bitmap）最长边不超过 8192 像素，总像素不超过 16777216。实际尺寸还受原图比例影响。
 
-#### 环境要求
-*   Windows 操作系统
-*   已安装 Python 3.x
-*   `Pillow` 库
+## 本地数据（Local data）
 
-#### 安装与运行
+同目录的 `config.json` 保存图片路径、窗口位置和尺寸，兼容旧版 Python 配置。移动原图后请右键重新选择。配置不随便携包分发，请勿公开包含个人路径的配置文件。
 
-1.  下载本项目代码。
-2.  安装依赖库：
-    ```bash
-    pip install -r requirements.txt
-    ```
-3.  **运行软件**：
-    *   直接双击 `run.bat` 文件（推荐）。
-    *   或者在命令行运行：`python main.py`
+## 内存与运行方式（Memory and runtime）
 
-#### 操作指南
-*   **首次运行**：屏幕上会出现一个灰色方块。**右键点击**它，选择 **“更换图片...”** 来选择你想贴的图片。
-*   **移动图片**：按住图片拖动即可。
-*   **缩放图片**：滚动鼠标滚轮，或右键选择“调整大小”。
-*   **关闭软件**：右键点击图片，选择“关闭贴图”。
+程序使用 Rust 和 Windows 原生窗口（Win32），空闲时等待系统消息。每张贴图只保留显示尺寸的位图，像素缓冲区约占宽 × 高 × 4 字节。缩放时会重新读取原图，短时峰值取决于图片大小和编码。选图对话框（File picker）使用同一可执行文件的临时进程，选择或取消后退出。
 
----
+## 从源代码构建（Build from source）
 
-<a name="english"></a>
-## English
+需要 Rust 稳定版的 MSVC 工具链、Visual Studio C++ 构建工具和 Windows SDK。在仓库根目录运行以下命令。
 
-**DesktopSticker** is a lightweight Windows application written in Python that allows you to pin images to your desktop. It acts like a digital sticky note for images, perfect for keeping important information, reminders, or reference charts visible on your desktop wallpaper.
+```powershell
+cargo test --release --locked
+cargo build --release --locked
+```
 
-### Features
+生成的 `target\release\DesktopSticker.exe` 可以单独复制到目标目录。开发调试使用独立的配置文件，正式使用时请把程序放在原来 `config.json` 所在的目录。
 
-*   **Desktop Integration**: Images are pinned to the desktop layer (not "always on top"), so they don't block your active windows.
-*   **Draggable**: Easily move the image anywhere on your screen by dragging it.
-*   **Resizable**:
-    *   **Mouse Wheel**: Hover over the image and scroll to zoom in/out.
-    *   **Right-click Menu**: Select "Resize..." for precise pixel-width adjustment.
-*   **Easy Image Swapping**: Right-click to change the displayed image instantly.
-*   **Auto-Start**: Optional "Start with Windows" feature in the right-click menu.
-*   **Lightweight**: Built with Tkinter, consuming minimal system resources.
+## 许可（License）
 
-### Getting Started
-
-#### Prerequisites
-*   Windows OS
-*   Python 3.x installed
-*   `Pillow` library
-
-#### Installation & Run
-
-1.  Clone this repository or download the source code.
-2.  Install the required dependency:
-    ```bash
-    pip install -r requirements.txt
-    ```
-3.  **Run the application**:
-    *   Double-click `run.bat` (Recommended for Windows users).
-    *   Or run via command line: `python main.py`
-
-#### Usage
-*   **First Run**: A gray box will appear. Right-click it and select **"Change Image..."** to pick your image.
-*   **Move**: Click and drag the image.
-*   **Resize**: Scroll mouse wheel or use the right-click menu.
-*   **Close**: Right-click and select "Close".
-
----
-
-## 许可证 / License
-
-本项目采用 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)** 国际许可协议进行许可。
-
-[![CC BY-NC-SA 4.0](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)
-
-这意味着您可以：
-*   **共享** — 在任何媒介以任何形式复制、发行本作品。
-*   **演绎** — 修改、转换或以本作品为基础进行创作。
-
-但必须遵守以下条件：
-1.  **署名 (Attribution)** — 您必须给出适当的署名，提供指向本许可协议的链接，同时标明是否（对原始作品）作了修改。
-2.  **非商业性使用 (NonCommercial)** — 您**不得**将本作品用于商业目的。
-3.  **相同方式共享 (ShareAlike)** — 如果您再混合、转换或者基于本作品进行创作，您必须基于**与原先许可协议相同的许可协议**分发您贡献的作品（即必须开源且同样禁止商用）。
-
----
-Copyright (c) 2025 [alittleO]
+原作 © 2025 alittleO。本版改用 Rust 实现，更新了界面、文件拖放与内存管理，沿用[署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)。
