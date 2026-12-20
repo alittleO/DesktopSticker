@@ -1,9 +1,9 @@
 [package]
 name = "desktop-sticker"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2021"
 publish = false
-license = "CC-BY-NC-SA-4.0"
+license-file = "LICENSE"
 
 [[bin]]
 name = "DesktopSticker"

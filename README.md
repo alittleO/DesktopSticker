@@ -6,7 +6,7 @@
 
 ## 快速开始（Quick start）
 
-[下载 Windows x64 便携版（Portable package）](https://github.com/alittleO/DesktopSticker/releases/download/v2.0.0/DesktopSticker-v2.0.0-win-x64.zip) · [发布说明（Release notes）](https://github.com/alittleO/DesktopSticker/releases/tag/v2.0.0)
+[下载 Windows x64 便携版（Portable package）](https://github.com/alittleO/DesktopSticker/releases/download/v2.0.1/DesktopSticker-v2.0.1-win-x64.zip) · [发布说明（Release notes）](https://github.com/alittleO/DesktopSticker/releases/tag/v2.0.1)
 
 在 64 位 Windows 10 或 Windows 11 上，把 `DesktopSticker.exe` 放在有写入权限的固定目录，双击即可使用。程序独立运行，无需安装 Python，不注册开机自启动。
 
@@ -41,4 +41,4 @@ cargo build --release --locked
 
 ## 许可（License）
 
-原作 © 2025 alittleO。本版改用 Rust 实现，更新了界面、文件拖放与内存管理，沿用[署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)。
+© 2025–2026 alittleO。自 v2.0.1 起，本项目采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)。除第 2 条定义的排除方外，使用者可按许可条款使用、修改、分发和商用。再分发时须保留版权声明、许可声明和第 2 条限制。第三方依赖保留各自的许可。
